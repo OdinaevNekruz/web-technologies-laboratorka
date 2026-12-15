@@ -1,0 +1,30 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+// ===== Lead magnet =====
+.book-info {
+    max-width: 720px;
+}
+
+.book-form {
+    margin-top: 24px;
+    display: flex;
+    gap: 12px;
+
+    input {
+        flex: 1;
+        border: 1px solid $line;
+    }
+
+    @include respond-to('mobile') {
+        flex-direction: column;
+
+        input {
+            flex: none;
+        }
+
+        .btn-primary {
+            width: 100%;
+        }
+    }
+}

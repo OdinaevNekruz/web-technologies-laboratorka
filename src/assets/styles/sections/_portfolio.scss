@@ -1,0 +1,134 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+// ===== Portfolio =====
+.portfolio-section {
+    background: $bg-soft;
+}
+
+.projects-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+
+    // на мобильном вкладки превращаются в горизонтальную прокрутку
+    @include respond-to('tablet') {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        margin-inline: (-$gutter);
+        padding-inline: $gutter;
+        margin-bottom: 24px;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+            display: none;
+        }
+    }
+}
+
+.tab-btn {
+    padding: 10px 20px;
+    border: 1px solid $line;
+    border-radius: 999px;
+    background: #fff;
+    cursor: pointer;
+    white-space: nowrap;
+
+    &.active {
+        background: $blue;
+        border-color: $blue;
+        color: #fff;
+    }
+}
+
+.more-projects-btn {
+    margin-left: auto;
+    color: $blue;
+    font-weight: 500;
+    white-space: nowrap;
+
+    @include respond-to('tablet') {
+        margin-left: 8px;
+    }
+}
+
+.project-card-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 40px;
+    background: #fff;
+    border-radius: 20px;
+
+    @include respond-to('laptop') {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    @include respond-to('mobile') {
+        padding: 20px 16px;
+        border-radius: 14px;
+    }
+}
+
+.project-details {
+    display: grid;
+    gap: 20px;
+}
+
+.project-tags {
+    color: $muted;
+}
+
+.project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-weight: 500;
+}
+
+.project-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+
+    @include respond-to('mobile') {
+        gap: 24px;
+    }
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+
+    strong {
+        font-size: 32px;
+        color: $blue;
+
+        @include respond-to('mobile') {
+            font-size: 26px;
+        }
+    }
+
+    span {
+        color: $muted;
+    }
+}
+
+.project-media {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+
+    img {
+        width: 48%;
+        height: auto;
+
+        @include respond-to('laptop') {
+            width: min(100%, 330px);
+        }
+    }
+}

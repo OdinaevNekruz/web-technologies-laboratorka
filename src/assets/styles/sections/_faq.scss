@@ -1,0 +1,27 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+// ===== FAQ =====
+.faq-section {
+    background: $bg-soft;
+
+    details {
+        padding: 20px 0;
+        border-bottom: 1px solid $line;
+
+        p {
+            margin-top: 12px;
+            color: $muted;
+        }
+    }
+
+    summary {
+        font-size: 20px;
+        font-weight: 500;
+        cursor: pointer;
+
+        @include respond-to('mobile') {
+            font-size: 17px;
+        }
+    }
+}

@@ -1,0 +1,33 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+// ===== Footer =====
+.site-footer {
+    flex-shrink: 0;
+    background: $dark;
+    color: #fff;
+    padding: 30px $gutter;
+}
+
+.footer-container {
+    @include container;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+
+    a:hover {
+        color: #9db2ff;
+    }
+
+    @include respond-to('tablet') {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+}
+
+.footer-logo {
+    height: 26px;
+    width: auto;
+}

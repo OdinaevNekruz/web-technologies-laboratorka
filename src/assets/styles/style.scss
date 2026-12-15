@@ -1,0 +1,22 @@
+
+// База
+@use 'base/fonts';
+@use 'base/global';
+@use 'base/typography';
+@use 'base/utils';
+
+// Компоненты
+@use 'components/header';
+@use 'components/buttons';
+
+// Секции страницы (сверху вниз)
+@use 'sections/hero';
+@use 'sections/development';
+@use 'sections/industries';
+@use 'sections/portfolio';
+@use 'sections/discussion';
+@use 'sections/stages';
+@use 'sections/team';
+@use 'sections/lead-magnet';
+@use 'sections/faq';
+@use 'sections/footer';

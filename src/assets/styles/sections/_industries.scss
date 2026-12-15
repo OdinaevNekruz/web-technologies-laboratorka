@@ -1,0 +1,48 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+// ===== Industries =====
+.industries-grid {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+
+    @include respond-to('laptop') {
+        gap: 24px;
+    }
+
+    @include respond-to('tablet') {
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+    }
+
+    @include respond-to('mobile') {
+        grid-template-columns: 1fr;
+        margin-top: 24px;
+    }
+}
+
+.industries-column {
+    display: grid;
+    gap: 20px;
+    align-content: start;
+}
+
+.industry-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 18px;
+
+    img {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+    }
+
+    @include respond-to('mobile') {
+        gap: 12px;
+        font-size: 16px;
+    }
+}

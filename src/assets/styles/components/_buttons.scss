@@ -1,0 +1,19 @@
+@use '../variables' as *;
+
+.btn-primary {
+    min-width: 140px;
+    height: 56px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 6px;
+    background: $blue;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.2s;
+
+    &:hover {
+        background: $blue-hover;
+    }
+}

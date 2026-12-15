@@ -1,0 +1,52 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+h2 {
+    font-size: 36px;
+    line-height: 1.2;
+    margin-bottom: 16px;
+
+    @include respond-to('tablet') {
+        font-size: 28px;
+    }
+
+    @include respond-to('mobile') {
+        font-size: 24px;
+    }
+}
+
+h3 {
+    font-size: 22px;
+    line-height: 1.25;
+
+    @include respond-to('mobile') {
+        font-size: 19px;
+    }
+}
+
+.section-inner {
+    @include container;
+    padding: 80px $gutter;
+
+    @include respond-to('tablet') {
+        padding-top: 56px;
+        padding-bottom: 56px;
+    }
+
+    @include respond-to('mobile') {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+}
+
+.section-lead {
+    max-width: 700px;
+    color: $muted;
+    font-size: 18px;
+    margin-bottom: 40px;
+
+    @include respond-to('mobile') {
+        font-size: 16px;
+        margin-bottom: 28px;
+    }
+}

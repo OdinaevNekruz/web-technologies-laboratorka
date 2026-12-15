@@ -1,0 +1,5 @@
+@use '../mixins' as *;
+
+@include inter-face(400, 'Inter-Regular');
+@include inter-face(500, 'Inter-Medium');
+@include inter-face(700, 'Inter-Bold');

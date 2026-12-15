@@ -1,0 +1,23 @@
+// ===== Переменные =====
+
+// Цвета
+$blue: #2f5bff;
+$blue-hover: #2549d6;
+$text: #111;
+$muted: #6b7280;
+$line: #d9dce3;
+$bg-soft: #f5f7fb;
+$dark: #111827;
+
+$container: 1280px;
+$header-h: 80px;
+$gutter: 20px;
+
+$breakpoints: (
+    'desktop': 1200px,
+    'laptop': 1000px,
+    'tablet': 768px,
+    'mobile': 425px,
+);
+
+$fonts-path: '../../../static/fonts';

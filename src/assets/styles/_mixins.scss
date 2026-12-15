@@ -1,0 +1,30 @@
+@use 'sass:map';
+@use 'variables' as *;
+
+@mixin respond-to($name) {
+    $width: map.get($breakpoints, $name);
+
+    @if $width == null {
+        @error "Неизвестный брейкпоинт `#{$name}`. Доступные: #{map.keys($breakpoints)}";
+    }
+
+    @media (max-width: $width) {
+        @content;
+    }
+}
+
+@mixin container {
+    max-width: $container;
+    margin: 0 auto;
+}
+
+@mixin inter-face($weight, $file) {
+    @font-face {
+        font-family: 'Inter';
+        font-weight: $weight;
+        font-display: swap;
+        src:
+            url('#{$fonts-path}/#{$file}.woff2') format('woff2'),
+            url('#{$fonts-path}/#{$file}.ttf') format('truetype');
+    }
+}

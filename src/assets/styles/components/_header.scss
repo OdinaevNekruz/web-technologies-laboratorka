@@ -1,0 +1,82 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: $header-h;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    padding: 0 $gutter;
+    pointer-events: none;
+
+    @include respond-to('mobile') {
+        padding: 0 12px;
+    }
+}
+
+.header-container {
+    @include container;
+    pointer-events: auto;
+    width: 100%;
+    height: 60px;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px rgba(17, 24, 39, 0.08);
+
+    @include respond-to('mobile') {
+        padding: 0 16px;
+        gap: 12px;
+    }
+}
+
+.logo img {
+    height: 28px;
+    width: auto;
+}
+
+.nav-links {
+    display: flex;
+    gap: 26px;
+    font-size: 15px;
+
+    a:hover {
+        color: $blue;
+    }
+
+    @include respond-to('desktop') {
+        gap: 18px;
+    }
+
+    @include respond-to('laptop') {
+        display: none;
+    }
+}
+
+.header-contacts {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    font-size: 14px;
+    color: $blue;
+
+    @include respond-to('desktop') {
+        gap: 14px;
+        font-size: 13px;
+    }
+
+    // На планшете и мобильном остаётся только первый телефон
+    @include respond-to('laptop') {
+        a:not(:first-child) {
+            display: none;
+        }
+    }
+}

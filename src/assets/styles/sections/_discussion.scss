@@ -1,0 +1,69 @@
+@use '../variables' as *;
+@use '../mixins' as *;
+
+// ===== Discussion =====
+.discussion-section {
+    background: $blue;
+    color: #fff;
+}
+
+.discussion-inner {
+    padding-top: 60px;
+    padding-bottom: 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+
+    @include respond-to('laptop') {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    @include respond-to('mobile') {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+}
+
+.discussion-text h2 {
+    margin-bottom: 8px;
+}
+
+.discussion-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 12px;
+
+    .btn-primary {
+        background: $dark;
+
+        &:hover {
+            background: #000;
+        }
+    }
+
+    @include respond-to('laptop') {
+        grid-template-columns: 1fr 1fr;
+
+        .btn-primary {
+            grid-column: 1 / -1;
+        }
+    }
+
+    @include respond-to('tablet') {
+        grid-template-columns: 1fr;
+    }
+}
+
+// Поля ввода используются и в блоке книги
+.discussion-form input,
+.book-form input {
+    width: 100%;
+    min-width: 0;
+    height: 56px;
+    padding: 0 16px;
+    border: 0;
+    border-radius: 6px;
+    outline: none;
+}
