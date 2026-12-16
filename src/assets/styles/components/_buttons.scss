@@ -1,19 +1,74 @@
 @use '../variables' as *;
+@use '../mixins' as *;
 
 .btn-primary {
     min-width: 140px;
-    height: 56px;
-    padding: 0 20px;
+    height: 48px;
+    padding: 0 24px;
     border: 0;
     border-radius: 6px;
     background: $blue;
     color: #fff;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 500;
     cursor: pointer;
     transition: background 0.2s;
 
     &:hover {
         background: $blue-hover;
+    }
+}
+
+// ----- Поля форм (используются в hero, discussion и lead-magnet) -----
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+
+    label {
+        font-size: 12px;
+        color: $muted;
+    }
+
+    input {
+        width: 100%;
+        min-width: 0;
+        padding: 6px 0 10px;
+        border: 0;
+        border-bottom: 1px solid $line;
+        border-radius: 0;
+        font-size: 15px;
+        color: $text;
+        background: transparent;
+        outline: none;
+
+        &::placeholder {
+            color: $text;
+            opacity: 0.85;
+        }
+
+        &:focus {
+            border-bottom-color: $blue;
+        }
+    }
+}
+
+.phone-field {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid $line;
+
+    &:focus-within {
+        border-bottom-color: $blue;
+    }
+
+    img {
+        flex-shrink: 0;
+    }
+
+    input {
+        border-bottom: 0;
     }
 }

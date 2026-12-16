@@ -1,6 +1,35 @@
 @use '../variables' as *;
 @use '../mixins' as *;
 
+// Контакты с иконками — и в шапке, и в меню
+.contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: $blue;
+    white-space: nowrap;
+
+    &::before {
+        content: '';
+        flex-shrink: 0;
+        width: 20px;
+        height: 20px;
+        background: center / contain no-repeat;
+    }
+
+    &--phone::before {
+        background-image: url('../icons/phone.svg');
+    }
+
+    &--mail::before {
+        background-image: url('../icons/mail.svg');
+    }
+
+    &:hover {
+        color: $blue-hover;
+    }
+}
+
 .site-header {
     position: fixed;
     top: 0;
@@ -22,61 +51,207 @@
     @include container;
     pointer-events: auto;
     width: 100%;
-    height: 60px;
+    height: 56px;
     padding: 0 24px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 28px;
+    gap: 24px;
     background: #fff;
-    border-radius: 16px;
-    box-shadow: 0 4px 24px rgba(17, 24, 39, 0.08);
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(17, 24, 39, 0.1);
+
+    @include respond-to('tablet') {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        gap: 12px;
+        padding: 0 16px;
+    }
 
     @include respond-to('mobile') {
-        padding: 0 16px;
+        display: flex;
+        justify-content: flex-start;
         gap: 12px;
+        padding: 0 12px;
     }
 }
 
-.logo img {
-    height: 28px;
-    width: auto;
+.logo {
+    flex-shrink: 0;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: $blue;
+
+    @include respond-to('tablet') {
+        justify-self: center;
+    }
+}
+
+.site-navigation {
+    margin-right: auto;
+
+    @include respond-to('tablet') {
+        display: none;
+    }
 }
 
 .nav-links {
     display: flex;
-    gap: 26px;
-    font-size: 15px;
+    gap: clamp(14px, 2vw, 28px);
+    font-size: 13px;
 
     a:hover {
         color: $blue;
-    }
-
-    @include respond-to('desktop') {
-        gap: 18px;
-    }
-
-    @include respond-to('laptop') {
-        display: none;
     }
 }
 
 .header-contacts {
     display: flex;
     align-items: center;
-    gap: 22px;
-    font-size: 14px;
-    color: $blue;
+    gap: clamp(12px, 1.6vw, 24px);
+    font-size: 12px;
 
-    @include respond-to('desktop') {
-        gap: 14px;
-        font-size: 13px;
-    }
-
-    // На планшете и мобильном остаётся только первый телефон
-    @include respond-to('laptop') {
-        a:not(:first-child) {
+    // На узких десктопах хватает одного телефона
+    @media (max-width: 1100px) {
+        .contact-link--extra {
             display: none;
         }
+    }
+
+    @include respond-to('tablet') {
+        justify-self: end;
+
+        .contact-link--phone {
+            display: none;
+        }
+    }
+
+    @include respond-to('mobile') {
+        display: none;
+    }
+}
+
+// ----- Бургер -----
+.burger-btn {
+    display: none;
+    width: 40px;
+    height: 40px;
+    margin-left: -8px;
+    border: 0;
+    background: transparent;
+    color: $blue;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+
+    @include respond-to('tablet') {
+        display: inline-flex;
+        justify-self: start;
+    }
+
+    @include respond-to('mobile') {
+        margin-left: 0;
+    }
+}
+
+.burger-lines {
+    display: grid;
+    gap: 5px;
+    width: 22px;
+
+    span {
+        display: block;
+        height: 2.5px;
+        border-radius: 2px;
+        background: currentColor;
+    }
+}
+
+// ----- Полноэкранное меню -----
+.nav-drawer {
+    display: none;
+
+    @include respond-to('tablet') {
+        position: fixed;
+        inset: 0;
+        z-index: 1100;
+        pointer-events: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 40px $gutter 32px;
+        overflow-y: auto;
+        background: #fff;
+        visibility: hidden;
+        opacity: 0;
+        transition:
+            opacity 0.2s ease,
+            visibility 0.2s;
+
+        &.is-open {
+            visibility: visible;
+            opacity: 1;
+        }
+    }
+}
+
+.nav-drawer__close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    border: 0;
+    background: transparent;
+    font-size: 32px;
+    line-height: 1;
+    color: $muted;
+    cursor: pointer;
+}
+
+.nav-drawer__brand {
+    margin-top: 24px;
+    font-size: 28px;
+    font-weight: 700;
+    color: $blue;
+
+    @include respond-to('mobile') {
+        margin-top: 16px;
+        font-size: 14px;
+    }
+}
+
+.nav-drawer__list {
+    margin-top: 40px;
+    display: grid;
+    gap: 22px;
+    text-align: center;
+    font-size: 20px;
+
+    @include respond-to('mobile') {
+        margin-top: 28px;
+        gap: 18px;
+        font-size: 14px;
+    }
+}
+
+.nav-drawer__link:hover {
+    color: $blue;
+}
+
+.nav-drawer__contacts {
+    margin-top: auto;
+    padding-top: 48px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px 28px;
+    font-size: 13px;
+
+    @include respond-to('mobile') {
+        flex-direction: column;
+        align-items: flex-start;
+        font-size: 12px;
     }
 }

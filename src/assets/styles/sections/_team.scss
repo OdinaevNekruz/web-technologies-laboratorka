@@ -3,46 +3,146 @@
 
 // ===== Team =====
 .team-section {
-    background: $bg-soft;
+    overflow: hidden;
 }
 
-.team-stats {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 60px;
-    margin-bottom: 40px;
-    font-size: 18px;
+.team-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-areas:
+        'head media'
+        'stats media'
+        'note media';
+    grid-template-rows: auto auto 1fr;
+    column-gap: 56px;
 
-    strong {
-        display: block;
-        font-size: 40px;
-        color: $blue;
+    @include respond-to('tablet') {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            'head'
+            'media'
+            'stats'
+            'note';
+        grid-template-rows: none;
+    }
+}
+
+.team-head {
+    grid-area: head;
+
+    .section-lead {
+        margin-bottom: 24px;
+        color: $text;
+        font-size: 13px;
+
+        @include respond-to('tablet') {
+            max-width: none;
+        }
+    }
+}
+
+.team-media {
+    grid-area: media;
+    position: relative;
+    align-self: start;
+
+    // Декоративная надпись за фото
+    &::before {
+        content: 'PERISCOPE';
+        position: absolute;
+        left: -4%;
+        top: -17%;
+        font-size: clamp(80px, 12vw, 170px);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: $blue-light;
+        line-height: 1;
+        pointer-events: none;
     }
 
     @include respond-to('tablet') {
-        gap: 32px;
-        margin-bottom: 28px;
+        margin-bottom: 24px;
 
-        strong {
-            font-size: 32px;
-        }
-    }
-
-    @include respond-to('mobile') {
-        gap: 20px 28px;
-        font-size: 16px;
-
-        strong {
-            font-size: 28px;
+        &::before {
+            top: -3%;
         }
     }
 }
 
 .team-photo {
+    position: relative;
     width: 100%;
-    border-radius: 20px;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 12px 40px rgba(17, 24, 39, 0.18);
+}
+
+.team-play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 0;
+    background: transparent;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s;
+
+    &:hover {
+        transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    img {
+        width: 56px;
+        height: 56px;
+
+        @include respond-to('mobile') {
+            width: 44px;
+            height: 44px;
+        }
+    }
+}
+
+.team-stats {
+    grid-area: stats;
+    display: flex;
+    gap: 40px;
+    margin-bottom: 24px;
+
+    > div {
+        display: flex;
+        flex-direction: column-reverse;
+    }
+
+    dd {
+        font-size: 28px;
+        font-weight: 700;
+        line-height: 1.2;
+    }
+
+    dt {
+        font-size: 10px;
+        color: $muted;
+    }
 
     @include respond-to('mobile') {
-        border-radius: 14px;
+        gap: 20px;
+
+        dd {
+            font-size: 22px;
+        }
+    }
+}
+
+.team-note {
+    grid-area: note;
+    max-width: 380px;
+    font-size: 11px;
+    color: $muted;
+
+    @include respond-to('tablet') {
+        max-width: none;
     }
 }

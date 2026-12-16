@@ -4,30 +4,75 @@
 // ===== Footer =====
 .site-footer {
     flex-shrink: 0;
-    background: $dark;
-    color: #fff;
-    padding: 30px $gutter;
+    padding: 0 $gutter 40px;
+
+    @include respond-to('mobile') {
+        padding: 0 12px 24px;
+    }
 }
 
 .footer-container {
     @include container;
-    display: flex;
-    align-items: center;
+    padding: 28px 40px 24px;
+    border-radius: 12px;
+    background: $dark;
+    color: #fff;
+
+    @include respond-to('tablet') {
+        padding: 24px 20px;
+    }
+}
+
+.footer-brand {
+    margin-bottom: 24px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.footer-columns {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
     justify-content: space-between;
     gap: 24px;
+    font-size: 12px;
+
+    @include respond-to('tablet') {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px 24px;
+    }
+
+    @include respond-to('mobile') {
+        grid-template-columns: 1fr;
+    }
+}
+
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 
     a:hover {
         color: #9db2ff;
     }
-
-    @include respond-to('tablet') {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 14px;
-    }
 }
 
-.footer-logo {
-    height: 26px;
-    width: auto;
+.footer-label {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.footer-request {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.footer-world {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 28px;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.8);
 }

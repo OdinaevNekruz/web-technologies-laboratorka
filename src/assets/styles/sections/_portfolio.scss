@@ -4,131 +4,224 @@
 // ===== Portfolio =====
 .portfolio-section {
     background: $bg-soft;
+
+    .section-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-areas:
+            'title title'
+            'lead lead'
+            'tabs more'
+            'card card';
+        align-items: center;
+        column-gap: 24px;
+
+        @include respond-to('mobile') {
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-areas:
+                'title'
+                'lead'
+                'tabs'
+                'card'
+                'more';
+        }
+    }
+
+    h2 {
+        grid-area: title;
+    }
+
+    .section-lead {
+        grid-area: lead;
+    }
 }
 
 .projects-tabs {
+    grid-area: tabs;
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 40px;
+    gap: 24px;
+    margin-bottom: 32px;
+    overflow-x: auto;
+    border-bottom: 1px solid $line;
+    scrollbar-width: none;
 
-    // на мобильном вкладки превращаются в горизонтальную прокрутку
-    @include respond-to('tablet') {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        margin-inline: (-$gutter);
-        padding-inline: $gutter;
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    @include respond-to('mobile') {
+        gap: 16px;
         margin-bottom: 24px;
-        scrollbar-width: none;
-
-        &::-webkit-scrollbar {
-            display: none;
-        }
     }
 }
 
 .tab-btn {
-    padding: 10px 20px;
-    border: 1px solid $line;
-    border-radius: 999px;
-    background: #fff;
-    cursor: pointer;
+    position: relative;
+    padding: 8px 0 12px;
+    border: 0;
+    background: transparent;
+    font-size: 12px;
+    color: $muted;
     white-space: nowrap;
+    cursor: pointer;
 
-    &.active {
-        background: $blue;
-        border-color: $blue;
-        color: #fff;
+    &:hover {
+        color: $text;
+    }
+
+    &.is-active {
+        color: $text;
+        font-weight: 500;
+
+        &::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -1px;
+            height: 2px;
+            background: $blue;
+        }
     }
 }
 
 .more-projects-btn {
-    margin-left: auto;
-    color: $blue;
+    grid-area: more;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    margin-bottom: 32px;
+    padding: 0 20px;
+    border-radius: 6px;
+    background: $blue;
+    color: #fff;
+    font-size: 12px;
     font-weight: 500;
     white-space: nowrap;
+    transition: background 0.2s;
 
-    @include respond-to('tablet') {
-        margin-left: 8px;
+    &:hover {
+        background: $blue-hover;
+    }
+
+    @include respond-to('mobile') {
+        width: 100%;
+        margin: 24px 0 0;
     }
 }
 
 .project-card-container {
+    grid-area: card;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    align-items: center;
-    padding: 40px;
-    background: #fff;
-    border-radius: 20px;
-
-    @include respond-to('laptop') {
-        grid-template-columns: 1fr;
-        gap: 28px;
-    }
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas:
+        'head media'
+        'foot media';
+    grid-template-rows: auto 1fr;
+    column-gap: 40px;
 
     @include respond-to('mobile') {
-        padding: 20px 16px;
-        border-radius: 14px;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            'head'
+            'media'
+            'foot';
+        row-gap: 20px;
     }
 }
 
-.project-details {
+.project-head {
+    grid-area: head;
     display: grid;
-    gap: 20px;
+    gap: 16px;
+    align-content: start;
+
+    h3 {
+        font-size: 22px;
+    }
+}
+
+.project-text {
+    max-width: 480px;
+    font-size: 12px;
+    color: $muted;
 }
 
 .project-tags {
-    color: $muted;
+    font-size: 11px;
+    color: $blue;
 }
 
 .project-meta {
     display: flex;
     flex-wrap: wrap;
+    gap: 8px 24px;
+    font-size: 12px;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+}
+
+.project-foot {
+    grid-area: foot;
+    align-self: end;
+    display: grid;
     gap: 24px;
-    font-weight: 500;
+    padding-top: 24px;
 }
 
 .project-stats {
     display: flex;
     flex-wrap: wrap;
-    gap: 48px;
-
-    @include respond-to('mobile') {
-        gap: 24px;
-    }
+    gap: 24px 56px;
 }
 
 .stat-item {
     display: flex;
     flex-direction: column;
+    gap: 2px;
 
     strong {
-        font-size: 32px;
-        color: $blue;
-
-        @include respond-to('mobile') {
-            font-size: 26px;
-        }
+        font-size: 22px;
     }
 
     span {
+        font-size: 10px;
         color: $muted;
     }
 }
 
-.project-media {
+.store-badges {
     display: flex;
-    gap: 20px;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    img {
+        height: 36px;
+        width: auto;
+    }
+}
+
+.project-media {
+    grid-area: media;
+    display: flex;
+    align-items: center;
     justify-content: center;
 
     img {
-        width: 48%;
+        width: 100%;
+        max-width: 300px;
         height: auto;
+        border-radius: 20px;
+    }
 
-        @include respond-to('laptop') {
-            width: min(100%, 330px);
+    @include respond-to('mobile') {
+        img {
+            max-width: 220px;
         }
     }
 }

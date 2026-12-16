@@ -3,36 +3,66 @@
 
 // ===== Stages =====
 .stages-grid {
-    margin-top: 40px;
+    margin-top: 32px;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+    grid-auto-flow: column;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(3, auto);
+    gap: 20px 24px;
 
-    @include respond-to('laptop') {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    @include respond-to('mobile') {
+    @include respond-to('tablet') {
+        grid-auto-flow: row;
         grid-template-columns: 1fr;
+        grid-template-rows: none;
         gap: 16px;
-        margin-top: 24px;
     }
 }
 
 .stage-item {
-    padding: 28px;
-    border: 1px solid $line;
-    border-radius: 14px;
+    position: relative;
+    overflow: hidden;
+    padding: 24px 100px 24px 24px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 16px rgba(17, 24, 39, 0.08);
 
     h3 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
         margin-bottom: 10px;
+        font-size: 14px;
+
+        img {
+            width: 22px;
+            height: 22px;
+        }
     }
 
     p {
+        position: relative;
+        z-index: 1;
+        font-size: 11px;
         color: $muted;
     }
 
     @include respond-to('mobile') {
-        padding: 20px 16px;
+        padding: 18px 64px 18px 16px;
+    }
+}
+
+.stage-item__num {
+    position: absolute;
+    right: 16px;
+    bottom: -18px;
+    font-size: 110px;
+    font-weight: 700;
+    line-height: 1;
+    color: $blue-light;
+    pointer-events: none;
+
+    @include respond-to('mobile') {
+        font-size: 80px;
+        right: 8px;
     }
 }

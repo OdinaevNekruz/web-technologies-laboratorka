@@ -3,67 +3,82 @@
 
 // ===== Discussion =====
 .discussion-section {
+    position: relative;
+    overflow: hidden;
     background: $blue;
     color: #fff;
+
+    // Декоративная надпись на фоне
+    &::after {
+        content: 'THOUSAND';
+        position: absolute;
+        right: -2%;
+        top: 50%;
+        transform: translateY(-50%);
+        font-size: clamp(120px, 20vw, 280px);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        color: rgba(255, 255, 255, 0.06);
+        pointer-events: none;
+    }
 }
 
 .discussion-inner {
-    padding-top: 60px;
-    padding-bottom: 60px;
+    position: relative;
+    z-index: 1;
+    padding-top: 56px;
+    padding-bottom: 56px;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
     align-items: center;
+    gap: 40px;
 
-    @include respond-to('laptop') {
+    @include respond-to('tablet') {
         grid-template-columns: 1fr;
         gap: 24px;
-    }
-
-    @include respond-to('mobile') {
         padding-top: 40px;
         padding-bottom: 40px;
     }
 }
 
-.discussion-text h2 {
-    margin-bottom: 8px;
+.discussion-text {
+    h2 {
+        margin-bottom: 12px;
+        font-size: 26px;
+
+        @include respond-to('mobile') {
+            font-size: 22px;
+        }
+    }
+
+    p {
+        max-width: 360px;
+        font-size: 12px;
+    }
 }
 
 .discussion-form {
     display: grid;
-    grid-template-columns: 1fr 1fr auto;
-    gap: 12px;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 24px;
+    padding: 28px;
+    border-radius: 8px;
+    background: #fff;
+    color: $text;
 
     .btn-primary {
-        background: $dark;
-
-        &:hover {
-            background: #000;
-        }
+        grid-column: 2;
+        justify-self: end;
     }
 
-    @include respond-to('laptop') {
-        grid-template-columns: 1fr 1fr;
+    @include respond-to('mobile') {
+        grid-template-columns: 1fr;
+        padding: 20px 16px;
 
         .btn-primary {
-            grid-column: 1 / -1;
+            grid-column: auto;
+            justify-self: stretch;
         }
     }
-
-    @include respond-to('tablet') {
-        grid-template-columns: 1fr;
-    }
-}
-
-// Поля ввода используются и в блоке книги
-.discussion-form input,
-.book-form input {
-    width: 100%;
-    min-width: 0;
-    height: 56px;
-    padding: 0 16px;
-    border: 0;
-    border-radius: 6px;
-    outline: none;
 }

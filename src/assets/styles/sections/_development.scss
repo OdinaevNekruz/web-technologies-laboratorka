@@ -3,47 +3,68 @@
 
 // ===== Full development cycle =====
 .development-cycle-section {
-    background: $bg-soft;
+    .section-lead {
+        margin-bottom: 32px;
+        color: $text;
+        font-size: 14px;
+    }
 }
 
 .development-container {
     display: grid;
     grid-template-columns: 2fr 1fr;
-    gap: 40px;
+    gap: 64px;
 
-    @include respond-to('laptop') {
+    @include respond-to('tablet') {
+        gap: 32px;
+    }
+
+    @include respond-to('mobile') {
         grid-template-columns: 1fr;
-        gap: 24px;
+        gap: 28px;
     }
 }
 
 .development-details {
     display: grid;
-    gap: 24px;
+    align-content: start;
+    gap: 32px;
 }
 
 .tech-category {
-    padding: 28px;
-    background: #fff;
-    border-radius: 14px;
-
     h3 {
-        margin-bottom: 12px;
-        color: $blue;
+        margin-bottom: 8px;
+        font-size: 16px;
     }
 
-    @include respond-to('mobile') {
-        padding: 20px 16px;
+    p {
+        max-width: 480px;
+        font-size: 13px;
+        line-height: 1.6;
     }
 }
 
-.development-nav-aside li {
-    padding: 16px 0;
-    border-bottom: 1px solid $line;
-    font-size: 18px;
+.development-nav {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+    font-size: 14px;
 
-    @include respond-to('mobile') {
-        padding: 12px 0;
-        font-size: 16px;
+    a {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+
+        &::after {
+            content: '';
+            width: 14px;
+            height: 14px;
+            background: url('../icons/chevron.svg') center / contain no-repeat;
+        }
+
+        &:hover {
+            color: $blue;
+            font-weight: 500;
+        }
     }
 }

@@ -2,29 +2,92 @@
 @use '../mixins' as *;
 
 // ===== Lead magnet =====
-.book-info {
-    max-width: 720px;
+.lead-magnet-section {
+    overflow: hidden;
+    background: $blue;
+    color: #fff;
 }
 
-.book-form {
-    margin-top: 24px;
-    display: flex;
-    gap: 12px;
+.lead-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    grid-template-areas:
+        'title book'
+        'form book';
+    grid-template-rows: auto 1fr;
+    column-gap: 56px;
+    align-items: start;
 
-    input {
-        flex: 1;
-        border: 1px solid $line;
+    @include respond-to('tablet') {
+        grid-template-columns: minmax(0, 1fr) 180px;
+        column-gap: 24px;
     }
 
     @include respond-to('mobile') {
-        flex-direction: column;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            'title'
+            'form'
+            'book';
+    }
 
-        input {
-            flex: none;
+    h2 {
+        grid-area: title;
+        max-width: 480px;
+        margin-bottom: 24px;
+        font-size: 22px;
+
+        @include respond-to('mobile') {
+            font-size: 20px;
         }
+    }
+}
+
+.book-form {
+    grid-area: form;
+    max-width: 560px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 24px;
+    padding: 28px;
+    border-radius: 8px;
+    background: #fff;
+    color: $text;
+
+    .form-group--wide,
+    .btn-primary {
+        grid-column: 1 / -1;
+    }
+
+    .btn-primary {
+        justify-self: start;
+    }
+
+    @include respond-to('tablet') {
+        padding: 20px 16px;
+        gap: 16px;
+    }
+
+    @include respond-to('mobile') {
+        grid-template-columns: 1fr;
+        max-width: none;
 
         .btn-primary {
-            width: 100%;
+            justify-self: stretch;
         }
+    }
+}
+
+.book-cover {
+    grid-area: book;
+    align-self: center;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.3));
+
+    @include respond-to('mobile') {
+        justify-self: center;
+        width: 160px;
+        margin-top: 24px;
     }
 }

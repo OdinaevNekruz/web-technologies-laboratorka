@@ -4,175 +4,157 @@
 // ===== Первый экран =====
 .hero-section {
     overflow: hidden;
+    background: $bg-soft;
 }
 
 .hero-container {
     @include container;
-    padding: 80px $gutter;
+    padding: 56px $gutter 72px;
     min-height: calc(100vh - #{$header-h});
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    gap: 20px;
-    align-items: center;
+    grid-template-areas:
+        'head media'
+        'card media';
+    grid-template-rows: auto auto;
+    align-content: center;
+    column-gap: 20px;
+    row-gap: 48px;
 
-    @include respond-to('laptop') {
-        grid-template-columns: 1fr;
+    @include respond-to('tablet') {
         min-height: 0;
-        gap: 0;
-        padding-top: 48px;
-        padding-bottom: 32px;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-areas:
+            'head media'
+            'card card';
+        row-gap: 32px;
+        padding-top: 32px;
+        padding-bottom: 48px;
     }
 
     @include respond-to('mobile') {
-        padding-top: 32px;
-        padding-bottom: 24px;
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            'head'
+            'media'
+            'card';
+        row-gap: 16px;
+        padding-top: 24px;
+        padding-bottom: 32px;
     }
 }
 
+.hero-content {
+    display: contents;
+}
+
+.hero-head {
+    grid-area: head;
+    align-self: end;
+}
+
 .hero-title {
-    font-size: clamp(32px, 3.6vw, 46px);
+    font-size: clamp(30px, 3.4vw, 40px);
     line-height: 1.2;
     max-width: 640px;
 
     @include respond-to('tablet') {
-        font-size: 32px;
+        font-size: 28px;
     }
 
     @include respond-to('mobile') {
-        font-size: 26px;
+        font-size: 24px;
     }
-}
-
-.highlight-blue {
-    color: $blue;
 }
 
 .hero-subtitle {
-    margin-top: 32px;
-    max-width: 640px;
-    font-size: 16px;
+    margin-top: 24px;
+    max-width: 560px;
+    font-size: 14px;
 
     @include respond-to('mobile') {
-        margin-top: 20px;
-        font-size: 15px;
+        margin-top: 16px;
+        font-size: 13px;
     }
 }
 
 // ----- Карточка с формой -----
 .contact-card {
-    margin-top: 64px;
-    max-width: 714px;
-    padding: 32px 26px 28px;
+    grid-area: card;
+    align-self: start;
+    max-width: 640px;
+    padding: 28px 28px 24px;
     background: #fff;
-    border-radius: 14px;
+    border-radius: 12px;
     box-shadow: 0 6px 30px rgba(17, 24, 39, 0.08);
 
-    @include respond-to('laptop') {
-        margin-top: 40px;
+    @include respond-to('tablet') {
         max-width: none;
     }
 
     @include respond-to('mobile') {
-        margin-top: 28px;
-        padding: 22px 16px 20px;
+        padding: 20px 16px;
     }
 }
 
 .card-title {
-    max-width: 500px;
-    font-size: 21px;
+    max-width: 460px;
+    font-size: 17px;
 
     @include respond-to('mobile') {
-        font-size: 18px;
+        font-size: 16px;
     }
 }
 
 .hero-form {
-    margin-top: 28px;
+    margin-top: 24px;
     display: grid;
     grid-template-columns: 1fr 1fr auto;
     gap: 24px;
     align-items: end;
 
-    @include respond-to('laptop') {
-        grid-template-columns: 1fr 1fr;
+    @include respond-to('tablet') {
+        grid-template-columns: 1fr 1fr auto;
     }
 
-    @include respond-to('tablet') {
+    @include respond-to('mobile') {
         grid-template-columns: 1fr;
         gap: 18px;
-    }
 
-    .btn-primary {
-        @include respond-to('laptop') {
-            grid-column: 1 / -1;
-        }
-
-        @include respond-to('tablet') {
+        .btn-primary {
             width: 100%;
         }
     }
 }
 
-.form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-
-    label {
-        font-size: 14px;
-        color: $muted;
-    }
-
-    input {
-        width: 100%;
-        padding: 6px 0 10px;
-        border: 0;
-        border-bottom: 1px solid $line;
-        font-size: 17px;
-        outline: none;
-        background: transparent;
-
-        &:focus {
-            border-bottom-color: $blue;
-        }
-    }
-}
-
+// ----- Лента телефонов -----
 .hero-media {
-    --col-w: 270px;
-    --col-gap: 30px;
+    --col-w: clamp(190px, 17vw, 250px);
+    --col-gap: 24px;
     --bleed: 18%;
     --tilt: -15deg;
 
+    grid-area: media;
     position: relative;
     align-self: stretch;
-    min-height: 640px;
+    min-height: 560px;
 
-    @include respond-to('desktop') {
-        --col-w: 220px;
-        --col-gap: 24px;
-    }
-
-    @include respond-to('laptop') {
-        --col-w: 200px;
-        --bleed: 0%;
+    @include respond-to('tablet') {
+        --col-w: 180px;
+        --col-gap: 18px;
+        --bleed: 10%;
         --tilt: -12deg;
 
         min-height: 0;
-        height: 460px;
-        margin-top: 24px;
+        height: 400px;
         overflow: hidden;
-        border-radius: 20px;
-        background: $bg-soft;
     }
 
     @include respond-to('mobile') {
-        --col-w: 42vw;
-        --col-gap: 14px;
+        --col-w: 38vw;
+        --col-gap: 12px;
 
-        height: 380px;
-        margin-inline: -4px;
+        height: 340px;
     }
 }
 
@@ -184,9 +166,9 @@
     gap: var(--col-gap);
     transform: rotate(var(--tilt));
 
-    @include respond-to('laptop') {
+    @include respond-to('tablet') {
         justify-content: center;
-        transform: rotate(var(--tilt)) scale(1.25);
+        transform: rotate(var(--tilt)) scale(1.1);
     }
 }
 
